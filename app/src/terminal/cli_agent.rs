@@ -87,6 +87,14 @@ const PI_COLOR: ColorU = ColorU {
     a: 255,
 };
 
+/// Antigravity brand color (white, monochrome logo)
+const ANTIGRAVITY_COLOR: ColorU = ColorU {
+    r: 255,
+    g: 255,
+    b: 255,
+    a: 255,
+};
+
 /// Auggie brand color (white, monochrome logo)
 const AUGGIE_COLOR: ColorU = ColorU {
     r: 255,
@@ -118,6 +126,7 @@ pub enum CLIAgent {
     CursorCli,
     Grok,
     Kiro,
+    Antigravity,
     /// Represents an unknown/custom CLI agent matched by user-configured regex patterns.
     Unknown,
 }
@@ -138,6 +147,7 @@ impl CLIAgent {
             CLIAgent::CursorCli => "agent",
             CLIAgent::Grok => "grok",
             CLIAgent::Kiro => "kiro-cli",
+            CLIAgent::Antigravity => "agy",
             CLIAgent::Unknown => "",
         }
     }
@@ -170,6 +180,7 @@ impl CLIAgent {
             CLIAgent::CursorCli => "Cursor",
             CLIAgent::Grok => "Grok Build",
             CLIAgent::Kiro => "Kiro CLI",
+            CLIAgent::Antigravity => "Antigravity",
             CLIAgent::Unknown => "CLI Agent",
         }
     }
@@ -189,6 +200,7 @@ impl CLIAgent {
             CLIAgent::CursorCli => Some(Icon::CursorLogo),
             CLIAgent::Grok => Some(Icon::GrokLogo),
             CLIAgent::Kiro => Some(Icon::KiroLogo),
+            CLIAgent::Antigravity => Some(Icon::AntigravityLogo),
             CLIAgent::Unknown => None,
         }
     }
@@ -217,7 +229,7 @@ impl CLIAgent {
             CLIAgent::Auggie => &[SkillProvider::Agents],
             CLIAgent::CursorCli => &[SkillProvider::Agents],
             CLIAgent::Grok => &[SkillProvider::Agents],
-            CLIAgent::Kiro | CLIAgent::Unknown => &[],
+            CLIAgent::Kiro | CLIAgent::Antigravity | CLIAgent::Unknown => &[],
         }
     }
 
@@ -262,6 +274,7 @@ impl CLIAgent {
             CLIAgent::CursorCli => Some(CURSOR_COLOR),
             CLIAgent::Grok => Some(ColorU::new(16, 16, 16, 255)),
             CLIAgent::Kiro => Some(ColorU::new(144, 70, 255, 255)),
+            CLIAgent::Antigravity => Some(ANTIGRAVITY_COLOR),
             CLIAgent::Unknown => None,
         }
     }
@@ -270,7 +283,9 @@ impl CLIAgent {
     /// Agents with light brand colors use a dark icon for contrast.
     pub fn brand_icon_color(&self) -> ColorU {
         match self {
-            CLIAgent::Pi | CLIAgent::Auggie | CLIAgent::Droid => ColorU::new(0, 0, 0, 255),
+            CLIAgent::Pi | CLIAgent::Auggie | CLIAgent::Droid | CLIAgent::Antigravity => {
+                ColorU::new(0, 0, 0, 255)
+            }
             _ => ColorU::white(),
         }
     }
@@ -559,6 +574,7 @@ impl From<CLIAgent> for CLIAgentType {
             CLIAgent::CursorCli => CLIAgentType::Cursor,
             CLIAgent::Grok => CLIAgentType::Grok,
             CLIAgent::Kiro => CLIAgentType::Kiro,
+            CLIAgent::Antigravity => CLIAgentType::Antigravity,
             CLIAgent::Unknown => CLIAgentType::Unknown,
         }
     }

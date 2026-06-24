@@ -501,6 +501,7 @@ pub enum CLIAgentType {
     Cursor,
     Grok,
     Kiro,
+    Antigravity,
     Unknown,
 }
 

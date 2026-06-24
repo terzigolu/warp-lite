@@ -261,6 +261,7 @@ fn test_detect_known_agents() {
                 ("grok", CLIAgent::Grok),
                 ("kiro-cli", CLIAgent::Kiro),
                 ("kiro", CLIAgent::Kiro),
+                ("agy", CLIAgent::Antigravity),
             ] {
                 assert_eq!(
                     CLIAgent::detect(command, None, None, ctx),

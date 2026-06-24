@@ -70,6 +70,7 @@ fn create_handler(agent: &CLIAgent) -> Option<Box<dyn CLIAgentSessionHandler>> {
         | CLIAgent::Pi
         | CLIAgent::CursorCli
         | CLIAgent::Kiro
+        | CLIAgent::Antigravity
         | CLIAgent::Unknown => None,
     }
 }

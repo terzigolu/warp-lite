@@ -267,6 +267,7 @@ pub(crate) fn plugin_manager_for_with_shell(
         | CLIAgent::Auggie
         | CLIAgent::CursorCli
         | CLIAgent::Kiro
+        | CLIAgent::Antigravity
         | CLIAgent::Unknown => None,
     }
 }
