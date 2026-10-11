@@ -1,7 +1,7 @@
 //! CLI agent detection and configuration.
 //!
 //! This module provides types for detecting and working with CLI-based AI agents
-//! like Claude Code, Gemini CLI, Codex, Amp, and Droid.
+//! like Claude Code, Gemini CLI, Codex, Amp, Droid, and Muse Code.
 
 use std::borrow::Cow;
 use std::collections::HashMap;
@@ -111,7 +111,15 @@ const CURSOR_COLOR: ColorU = ColorU {
     a: 255,
 };
 
-/// Represents a CLI agent (e.g., Claude Code, Gemini CLI, Codex, Amp, Droid, OpenCode, Copilot, Pi, Auggie, Cursor)
+/// Muse Code / Meta brand blue (#0081FB)
+const MUSE_COLOR: ColorU = ColorU {
+    r: 0,
+    g: 129,
+    b: 251,
+    a: 255,
+};
+
+/// Represents a CLI agent (e.g., Claude Code, Gemini CLI, Codex, Amp, Droid, OpenCode, Copilot, Pi, Auggie, Cursor, Grok Build, Kiro CLI, Antigravity, Muse Code)
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Sequence, Serialize, Deserialize)]
 pub enum CLIAgent {
     Claude,
@@ -127,6 +135,7 @@ pub enum CLIAgent {
     Grok,
     Kiro,
     Antigravity,
+    Muse,
     /// Represents an unknown/custom CLI agent matched by user-configured regex patterns.
     Unknown,
 }
@@ -148,6 +157,7 @@ impl CLIAgent {
             CLIAgent::Grok => "grok",
             CLIAgent::Kiro => "kiro-cli",
             CLIAgent::Antigravity => "agy",
+            CLIAgent::Muse => "muse",
             CLIAgent::Unknown => "",
         }
     }
@@ -181,6 +191,7 @@ impl CLIAgent {
             CLIAgent::Grok => "Grok Build",
             CLIAgent::Kiro => "Kiro CLI",
             CLIAgent::Antigravity => "Antigravity",
+            CLIAgent::Muse => "Muse Code",
             CLIAgent::Unknown => "CLI Agent",
         }
     }
@@ -201,6 +212,7 @@ impl CLIAgent {
             CLIAgent::Grok => Some(Icon::GrokLogo),
             CLIAgent::Kiro => Some(Icon::KiroLogo),
             CLIAgent::Antigravity => Some(Icon::AntigravityLogo),
+            CLIAgent::Muse => Some(Icon::MuseLogo),
             CLIAgent::Unknown => None,
         }
     }
@@ -229,6 +241,11 @@ impl CLIAgent {
             CLIAgent::Auggie => &[SkillProvider::Agents],
             CLIAgent::CursorCli => &[SkillProvider::Agents],
             CLIAgent::Grok => &[SkillProvider::Agents],
+            CLIAgent::Muse => &[
+                SkillProvider::Agents,
+                SkillProvider::Claude,
+                SkillProvider::Codex,
+            ],
             CLIAgent::Kiro | CLIAgent::Antigravity | CLIAgent::Unknown => &[],
         }
     }
@@ -256,6 +273,7 @@ impl CLIAgent {
                 | CLIAgent::OpenCode
                 | CLIAgent::Grok
                 | CLIAgent::Kiro
+                | CLIAgent::Muse
         )
     }
 
@@ -275,6 +293,7 @@ impl CLIAgent {
             CLIAgent::Grok => Some(ColorU::new(16, 16, 16, 255)),
             CLIAgent::Kiro => Some(ColorU::new(144, 70, 255, 255)),
             CLIAgent::Antigravity => Some(ANTIGRAVITY_COLOR),
+            CLIAgent::Muse => Some(MUSE_COLOR),
             CLIAgent::Unknown => None,
         }
     }
@@ -576,6 +595,7 @@ impl From<CLIAgent> for CLIAgentType {
             CLIAgent::Grok => CLIAgentType::Grok,
             CLIAgent::Kiro => CLIAgentType::Kiro,
             CLIAgent::Antigravity => CLIAgentType::Antigravity,
+            CLIAgent::Muse => CLIAgentType::Muse,
             CLIAgent::Unknown => CLIAgentType::Unknown,
         }
     }

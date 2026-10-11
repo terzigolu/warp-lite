@@ -399,3 +399,11 @@ fn test_rich_input_submit_strategy_for_antigravity() {
         RichInputSubmitStrategy::DelayedEnter
     );
 }
+
+#[test]
+fn test_rich_input_submit_strategy_for_muse_uses_bracketed_paste() {
+    assert_eq!(
+        rich_input_submit_strategy(CLIAgent::Muse),
+        RichInputSubmitStrategy::BracketedPaste
+    );
+}

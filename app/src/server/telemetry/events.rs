@@ -502,6 +502,7 @@ pub enum CLIAgentType {
     Grok,
     Kiro,
     Antigravity,
+    Muse,
     Unknown,
 }
 

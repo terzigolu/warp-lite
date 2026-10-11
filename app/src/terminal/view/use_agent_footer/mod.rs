@@ -129,6 +129,7 @@ fn rich_input_submit_strategy(agent: CLIAgent) -> RichInputSubmitStrategy {
         | CLIAgent::CursorCli
         | CLIAgent::Grok
         | CLIAgent::Antigravity => RichInputSubmitStrategy::DelayedEnter,
+        CLIAgent::Muse => RichInputSubmitStrategy::BracketedPaste,
         CLIAgent::Kiro
         | CLIAgent::Amp
         | CLIAgent::Droid

@@ -48,6 +48,7 @@ pub fn is_agent_supported(agent: &CLIAgent) -> bool {
             | CLIAgent::Gemini
             | CLIAgent::Auggie
             | CLIAgent::Antigravity
+            | CLIAgent::Muse
     )
 }
 
@@ -62,7 +63,8 @@ fn create_handler(agent: &CLIAgent) -> Option<Box<dyn CLIAgentSessionHandler>> {
         | CLIAgent::OpenCode
         | CLIAgent::Gemini
         | CLIAgent::Auggie
-        | CLIAgent::Antigravity => Some(Box::new(DefaultSessionListener)),
+        | CLIAgent::Antigravity
+        | CLIAgent::Muse => Some(Box::new(DefaultSessionListener)),
         CLIAgent::Codex | CLIAgent::Grok => Some(Box::new(Osc9FallbackSessionHandler {
             agent: *agent,
             rich_seen: std::cell::Cell::new(false),
@@ -410,5 +412,36 @@ mod antigravity_tests {
         assert_eq!(parsed_task_complete.agent, CLIAgent::Antigravity);
         assert_eq!(parsed_task_complete.event, CLIAgentEventType::Stop);
         assert!(handler.handle_event(parsed_task_complete).is_some());
+    }
+}
+
+#[cfg(test)]
+mod muse_tests {
+    use super::*;
+
+    // Adapted from upstream #15999 (`muse_is_supported_via_default_listener`) for Lite's
+    // two-argument `try_parse`.
+    #[test]
+    fn muse_is_supported_via_default_listener() {
+        assert!(is_agent_supported(&CLIAgent::Muse));
+        let mut handler = create_handler(&CLIAgent::Muse).expect("Muse should support OSC 777");
+        let title = Some("warp://cli-agent");
+
+        let parsed_stop = handler
+            .try_parse(title, r#"{"v":1,"agent":"muse","event":"stop"}"#)
+            .expect("should parse muse stop");
+        assert_eq!(parsed_stop.agent, CLIAgent::Muse);
+        assert_eq!(parsed_stop.event, CLIAgentEventType::Stop);
+        assert!(handler.handle_event(parsed_stop).is_some());
+
+        let parsed_claude = handler
+            .try_parse(title, r#"{"v":1,"agent":"claude","event":"stop"}"#)
+            .expect("structured events still parse");
+        assert_eq!(parsed_claude.agent, CLIAgent::Claude);
+
+        assert!(
+            handler.try_parse(None, "Turn complete").is_none(),
+            "Muse must not treat OSC 9 text as a stop event"
+        );
     }
 }
