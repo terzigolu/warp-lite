@@ -10,7 +10,7 @@ use warp_core::features::FeatureFlag;
 use warp_core::ui::appearance::Appearance;
 #[cfg(feature = "local_fs")]
 use warp_files::FileModel;
-use warpui::{platform::WindowStyle, App, SingletonEntity, View};
+use warpui::{keymap::Keystroke, platform::WindowStyle, App, SingletonEntity, View};
 
 use crate::server::server_api::team::MockTeamClient;
 use crate::server::server_api::workspace::MockWorkspaceClient;
@@ -30,7 +30,9 @@ use crate::{
     GlobalResourceHandles, GlobalResourceHandlesProvider,
 };
 
-use super::{FileNotebookView, FileState, MarkdownDisplayMode};
+use super::{
+    FileNotebookView, FileState, MarkdownDisplayMode, TOGGLE_MARKDOWN_DISPLAY_MODE_KEY_BINDING,
+};
 use crate::notebooks::context_menu::MenuSource;
 use warp_editor::render::model::BlockItem;
 
@@ -279,3 +281,40 @@ fn test_file_notebook_mermaid_context_menu_does_not_show_copy_image() {
         });
     });
 }
+
+#[test]
+fn test_markdown_toggle_shortcut_only_handled_for_toggleable_files() {
+    App::test((), |mut app| async move {
+        init_app(&mut app);
+        app.update(super::init);
+        let (window_id, handle) = app.add_window(WindowStyle::NotStealFocus, FileNotebookView::new);
+        let session = Arc::new(Session::test());
+        let keystroke = Keystroke::parse(TOGGLE_MARKDOWN_DISPLAY_MODE_KEY_BINDING).unwrap();
+        let press_shortcut = |app: &App| {
+            app.dispatch_keystroke(window_id, &[handle.id()], &keystroke, false)
+                .unwrap()
+        };
+
+        assert!(
+            !press_shortcut(&app),
+            "a pane with no file has no raw view to switch to"
+        );
+
+        handle.update(&mut app, |file_notebook, ctx| {
+            file_notebook.open_local("../README.md", Some(session.clone()), ctx);
+        });
+        assert!(
+            press_shortcut(&app),
+            "a rendered Markdown file should be toggleable from the keyboard"
+        );
+
+        handle.update(&mut app, |file_notebook, ctx| {
+            file_notebook.open_local("../Cargo.toml", Some(session), ctx);
+        });
+        assert!(
+            !press_shortcut(&app),
+            "a file without a Rendered/Raw toggle should not respond to the shortcut"
+        );
+    });
+}
+
