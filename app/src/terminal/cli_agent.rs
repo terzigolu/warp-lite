@@ -343,7 +343,8 @@ impl CLIAgent {
             .filter(|agent| !matches!(agent, CLIAgent::Unknown))
             .find(|agent| {
                 let matches_prefix = resolved_first_word == agent.command_prefix()
-                    || (*agent == CLIAgent::Kiro && resolved_first_word == "kiro");
+                    || (*agent == CLIAgent::Kiro && resolved_first_word == "kiro")
+                    || (*agent == CLIAgent::Antigravity && resolved_first_word == "antigravity");
                 (matches_prefix && !agent.is_non_session_command(&resolved_command, escape_char))
                     || (matches!(agent, CLIAgent::Claude)
                         && Self::is_aifx_agent_run_claude(&resolved_command, ctx))

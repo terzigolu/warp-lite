@@ -127,12 +127,12 @@ fn rich_input_submit_strategy(agent: CLIAgent) -> RichInputSubmitStrategy {
         | CLIAgent::Gemini
         | CLIAgent::Auggie
         | CLIAgent::CursorCli
-        | CLIAgent::Grok => RichInputSubmitStrategy::DelayedEnter,
+        | CLIAgent::Grok
+        | CLIAgent::Antigravity => RichInputSubmitStrategy::DelayedEnter,
         CLIAgent::Kiro
         | CLIAgent::Amp
         | CLIAgent::Droid
         | CLIAgent::Pi
-        | CLIAgent::Antigravity
         | CLIAgent::Unknown => RichInputSubmitStrategy::Inline,
     }
 }

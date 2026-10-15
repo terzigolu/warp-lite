@@ -47,6 +47,7 @@ pub fn is_agent_supported(agent: &CLIAgent) -> bool {
             | CLIAgent::Grok
             | CLIAgent::Gemini
             | CLIAgent::Auggie
+            | CLIAgent::Antigravity
     )
 }
 
@@ -57,9 +58,11 @@ fn create_handler(agent: &CLIAgent) -> Option<Box<dyn CLIAgentSessionHandler>> {
         // (https://github.com/augmentmoogi/auggie-warp), which emits the same
         // structured OSC 777 events as the first-party Claude/OpenCode/Gemini
         // plugins. We don't ship an install flow for it — we just listen.
-        CLIAgent::Claude | CLIAgent::OpenCode | CLIAgent::Gemini | CLIAgent::Auggie => {
-            Some(Box::new(DefaultSessionListener))
-        }
+        CLIAgent::Claude
+        | CLIAgent::OpenCode
+        | CLIAgent::Gemini
+        | CLIAgent::Auggie
+        | CLIAgent::Antigravity => Some(Box::new(DefaultSessionListener)),
         CLIAgent::Codex | CLIAgent::Grok => Some(Box::new(Osc9FallbackSessionHandler {
             agent: *agent,
             rich_seen: std::cell::Cell::new(false),
@@ -70,7 +73,6 @@ fn create_handler(agent: &CLIAgent) -> Option<Box<dyn CLIAgentSessionHandler>> {
         | CLIAgent::Pi
         | CLIAgent::CursorCli
         | CLIAgent::Kiro
-        | CLIAgent::Antigravity
         | CLIAgent::Unknown => None,
     }
 }
@@ -357,5 +359,56 @@ mod grok_tests {
         assert!(handler
             .try_parse(title, r#"{"v":1,"agent":"codex","event":"stop"}"#)
             .is_none());
+    }
+}
+
+#[cfg(test)]
+mod antigravity_tests {
+    use super::*;
+
+    // Adapted from upstream #16373 (`antigravity_notifications_are_supported`). Lite has no
+    // `NeedsInput` event type, so the `prompt_required` alias is not covered.
+    #[test]
+    fn antigravity_notifications_are_supported() {
+        assert!(is_agent_supported(&CLIAgent::Antigravity));
+        let mut handler = create_handler(&CLIAgent::Antigravity).expect("should create handler");
+        let title = Some("warp://cli-agent");
+
+        let parsed_start = handler
+            .try_parse(title, r#"{"v":1,"agent":"agy","event":"session_start"}"#)
+            .expect("should successfully parse session_start payload");
+        assert_eq!(parsed_start.agent, CLIAgent::Antigravity);
+        assert_eq!(parsed_start.event, CLIAgentEventType::SessionStart);
+        assert!(handler.handle_event(parsed_start).is_none());
+
+        let parsed_task_started = handler
+            .try_parse(
+                title,
+                r#"{"v":1,"agent":"antigravity","event":"task_started"}"#,
+            )
+            .expect("should successfully parse task_started payload");
+        assert_eq!(parsed_task_started.agent, CLIAgent::Antigravity);
+        assert_eq!(parsed_task_started.event, CLIAgentEventType::SessionStart);
+        assert!(handler.handle_event(parsed_task_started).is_none());
+
+        let parsed_stop = handler
+            .try_parse(
+                title,
+                r#"{"v":1,"agent":"agy","event":"stop","session_id":"agy-123"}"#,
+            )
+            .expect("should successfully parse stop payload");
+        assert_eq!(parsed_stop.agent, CLIAgent::Antigravity);
+        assert_eq!(parsed_stop.event, CLIAgentEventType::Stop);
+        assert!(handler.handle_event(parsed_stop).is_some());
+
+        let parsed_task_complete = handler
+            .try_parse(
+                title,
+                r#"{"v":1,"agent":"antigravity","event":"task_complete","session_id":"agy-456"}"#,
+            )
+            .expect("should successfully parse task_complete payload");
+        assert_eq!(parsed_task_complete.agent, CLIAgent::Antigravity);
+        assert_eq!(parsed_task_complete.event, CLIAgentEventType::Stop);
+        assert!(handler.handle_event(parsed_task_complete).is_some());
     }
 }

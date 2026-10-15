@@ -391,3 +391,11 @@ fn cli_agent_footer_renders_for_viewer_of_shared_cloud_agent_session() {
         });
     })
 }
+
+#[test]
+fn test_rich_input_submit_strategy_for_antigravity() {
+    assert_eq!(
+        rich_input_submit_strategy(CLIAgent::Antigravity),
+        RichInputSubmitStrategy::DelayedEnter
+    );
+}
