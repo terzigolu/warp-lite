@@ -532,6 +532,9 @@ pub enum FeatureFlag {
     /// Enables editable Mermaid diagrams to behave atomically in notebook and plan editors.
     EditableMarkdownMermaid,
 
+    /// Enables zoom and two-axis scrolling in the full-screen image viewer.
+    LightboxZoom,
+
     /// Enables rendering markdown tables in notebooks.
     MarkdownTables,
 
@@ -922,6 +925,7 @@ pub const DOGFOOD_FLAGS: &[FeatureFlag] = &[
     FeatureFlag::CodebaseIndexSpeedbump,
     // End manually enabled Code features.
     FeatureFlag::EditableMarkdownMermaid,
+    FeatureFlag::LightboxZoom,
     FeatureFlag::CodeReviewScrollPreservation,
     FeatureFlag::OzIdentityFederation,
     FeatureFlag::AgentHarness,
