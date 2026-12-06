@@ -2,7 +2,7 @@
 
 ## Scope and provenance
 
-This is the source audit for the December 2026 sync, prepared on `warp-lite/sync-2026-12` for later integration into `warp-lite/main`. No release, tag, or version change is part of this branch.
+This is the source audit for the December 2026 sync, prepared on `warp-lite/sync-2026-12` for later integration into `warp-lite/main`. It was released as v0.5.10-lite after the release gate described at the end.
 
 - Fork baseline: `a33c6debb0e9aed8a8abedfe4d325741050a62ec` (v0.5.9-lite).
 - Previous upstream audit: `c157d411d988176506a4a7278890f626a22413dd` (2026-10-02).
