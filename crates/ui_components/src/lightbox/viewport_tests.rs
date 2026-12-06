@@ -3,13 +3,11 @@ use std::sync::Arc;
 use pathfinder_geometry::vector::vec2f;
 use warp_core::features::FeatureFlag;
 use warp_core::ui::appearance::Appearance;
+use warpui::event::ModifiersState;
 use warpui::platform::WindowStyle;
 use warpui::{App, Entity, Event, TypedActionView, View};
-use warpui::event::ModifiersState;
 
-use super::super::{
-    Lightbox, LightboxImage, LightboxImageSource, Options, Params,
-};
+use super::super::{Lightbox, LightboxImage, LightboxImageSource, Options, Params};
 use super::*;
 use crate::Component;
 

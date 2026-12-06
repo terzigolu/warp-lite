@@ -317,4 +317,3 @@ fn test_markdown_toggle_shortcut_only_handled_for_toggleable_files() {
         );
     });
 }
-

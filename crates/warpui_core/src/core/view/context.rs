@@ -29,7 +29,7 @@ use super::{
     handle::{AnyViewHandle, ReadView, UpdateView, ViewAsRef, ViewHandle, WeakViewHandle},
     TypedActionView, View,
 };
-use crate::core::spawn::{SpawnCallbacks, downcast_entity, downcast_output, erase_output};
+use crate::core::spawn::{downcast_entity, downcast_output, erase_output, SpawnCallbacks};
 
 /// Structure that combines view identifiers and a handle to the application
 /// context/application state.

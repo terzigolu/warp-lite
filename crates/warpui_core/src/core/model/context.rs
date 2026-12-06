@@ -9,6 +9,7 @@ use anyhow::Result;
 use futures::FutureExt;
 use thiserror::Error;
 
+use crate::core::spawn::{downcast_entity, downcast_output, erase_output, SpawnCallbacks};
 use crate::{
     accessibility::AccessibilityContent,
     core::{Observation, Subscription, SubscriptionKey, TaskCallback},
@@ -16,7 +17,6 @@ use crate::{
     AppContext, Effect, Entity, EntityId, GetSingletonModelHandle, ModelAsRef, ModelHandle,
     RequestState, RetryOption, UpdateModel,
 };
-use crate::core::spawn::{SpawnCallbacks, downcast_entity, downcast_output, erase_output};
 
 /// Error returned when a model has been dropped, and so references to it are invalid.
 #[derive(Debug, Error, PartialEq, Eq)]

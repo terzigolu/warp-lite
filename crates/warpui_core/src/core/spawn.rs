@@ -6,9 +6,9 @@
 
 use std::any::Any;
 
-use futures::FutureExt;
 use futures::channel::oneshot;
 use futures::future::{AbortHandle, Abortable, Aborted};
+use futures::FutureExt;
 
 use super::TaskCallback;
 use crate::r#async::{BoxFuture, SpawnableOutput, SpawnedFutureHandle};

@@ -14,7 +14,7 @@ use settings_value::SettingsValue;
 use warpui::{AppContext, SingletonEntity};
 use warpui_extras::user_preferences::UserPreferences;
 
-use crate::{is_settings_file_enabled, PrivatePreferences, PublicPreferences, Setting};
+use crate::{PrivatePreferences, PublicPreferences, Setting, is_settings_file_enabled};
 
 /// Where a setting is stored, and the name it is logged under.
 #[derive(Clone, Copy)]

@@ -1,15 +1,17 @@
-use std::ffi::{c_void, OsStr};
+use std::ffi::{OsStr, c_void};
 use std::os::windows::process::CommandExt as _;
 use std::sync::Once;
 
 use anyhow::Result;
-use windows::core::BOOL;
 use windows::Win32::System::JobObjects::{
-    IsProcessInJob, QueryInformationJobObject, JobObjectBasicLimitInformation, JOB_OBJECT_LIMIT,
-    JOB_OBJECT_LIMIT_BREAKAWAY_OK, JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK,
-    JOBOBJECT_BASIC_LIMIT_INFORMATION,
+    IsProcessInJob, JOB_OBJECT_LIMIT, JOB_OBJECT_LIMIT_BREAKAWAY_OK,
+    JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK, JOBOBJECT_BASIC_LIMIT_INFORMATION,
+    JobObjectBasicLimitInformation, QueryInformationJobObject,
 };
-use windows::Win32::System::Threading::{CREATE_BREAKAWAY_FROM_JOB, CREATE_NO_WINDOW, GetCurrentProcess};
+use windows::Win32::System::Threading::{
+    CREATE_BREAKAWAY_FROM_JOB, CREATE_NO_WINDOW, GetCurrentProcess,
+};
+use windows::core::BOOL;
 
 #[derive(Debug, thiserror::Error)]
 pub enum JobObjectError {

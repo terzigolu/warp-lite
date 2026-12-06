@@ -61,8 +61,8 @@ use crate::{
     menu::{MenuItem, MenuItemFields},
     notebooks::file::{
         is_markdown_file, MarkdownDisplayMode, MARKDOWN_DISPLAY_MODE_TOGGLE_CONTEXT,
-        TOGGLE_MARKDOWN_DISPLAY_MODE_BINDING_DESCRIPTION, TOGGLE_MARKDOWN_DISPLAY_MODE_BINDING_NAME,
-        TOGGLE_MARKDOWN_DISPLAY_MODE_KEY_BINDING,
+        TOGGLE_MARKDOWN_DISPLAY_MODE_BINDING_DESCRIPTION,
+        TOGGLE_MARKDOWN_DISPLAY_MODE_BINDING_NAME, TOGGLE_MARKDOWN_DISPLAY_MODE_KEY_BINDING,
     },
     search::{files::icon::icon_from_file_path, ItemHighlightState},
     settings::CodeSettings,

@@ -21,9 +21,9 @@ use crate::{
     util::path::resolve_executable,
 };
 
+use crate::terminal::model::session::command_executor::shell_escape_single_quotes;
 #[cfg(windows)]
 use crate::util::windows::{powershell_5_path, powershell_7_path, wsl_path};
-use crate::terminal::model::session::command_executor::shell_escape_single_quotes;
 
 pub const ZSH_SHELL_PATH: &str = "/bin/zsh";
 pub const BASH_SHELL_PATH: &str = "/bin/bash";

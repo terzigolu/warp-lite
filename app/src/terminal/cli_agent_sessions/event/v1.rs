@@ -7,12 +7,11 @@ use super::{CLIAgentEvent, CLIAgentEventPayload, CLIAgentEventType};
 /// Resolves a CLI agent from the `"agent"` string in a CLI agent event.
 /// Returns `None` if the string doesn't match any known agent.
 fn resolve_agent(agent: &str) -> Option<CLIAgent> {
-    enum_iterator::all::<CLIAgent>()
-        .find(|a| {
-            !matches!(a, CLIAgent::Unknown)
-                && (a.command_prefix() == agent
-                    || (*a == CLIAgent::Antigravity && agent == "antigravity"))
-        })
+    enum_iterator::all::<CLIAgent>().find(|a| {
+        !matches!(a, CLIAgent::Unknown)
+            && (a.command_prefix() == agent
+                || (*a == CLIAgent::Antigravity && agent == "antigravity"))
+    })
 }
 
 pub(super) fn parse(body: &str) -> Option<CLIAgentEvent> {

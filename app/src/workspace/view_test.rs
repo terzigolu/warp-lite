@@ -1601,11 +1601,9 @@ fn test_closing_tab_context_menu_restores_active_tab_focus() {
         });
         workspace.update(&mut app, |workspace, ctx| {
             assert!(workspace.show_tab_right_click_menu.is_none());
-            assert!(
-                workspace
-                    .active_tab_pane_group()
-                    .is_self_or_child_focused(ctx)
-            );
+            assert!(workspace
+                .active_tab_pane_group()
+                .is_self_or_child_focused(ctx));
         });
     });
 }
@@ -1708,11 +1706,9 @@ fn test_selecting_rename_from_tab_group_context_menu_preserves_editor_focus() {
 
         workspace.read(&app, |workspace, ctx| {
             assert!(workspace.show_tab_group_right_click_menu.is_none());
-            assert!(
-                workspace
-                    .current_workspace_state
-                    .is_any_tab_group_being_renamed()
-            );
+            assert!(workspace
+                .current_workspace_state
+                .is_any_tab_group_being_renamed());
             assert!(workspace.tab_group_rename_editor.is_focused(ctx));
         });
     });

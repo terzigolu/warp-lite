@@ -1254,12 +1254,10 @@ fn history_up_does_not_reenter_inline_history_menu_update() {
             input.open_inline_history_menu(ctx);
         });
         input.read(&app, |input, ctx| {
-            assert!(
-                input
-                    .suggestions_mode_model
-                    .as_ref(ctx)
-                    .is_inline_history_menu()
-            );
+            assert!(input
+                .suggestions_mode_model
+                .as_ref(ctx)
+                .is_inline_history_menu());
         });
 
         let inline_history_menu =
@@ -1293,12 +1291,10 @@ fn editor_down_does_not_reenter_inline_history_menu_update() {
             input.open_inline_history_menu(ctx);
         });
         input.read(&app, |input, ctx| {
-            assert!(
-                input
-                    .suggestions_mode_model
-                    .as_ref(ctx)
-                    .is_inline_history_menu()
-            );
+            assert!(input
+                .suggestions_mode_model
+                .as_ref(ctx)
+                .is_inline_history_menu());
         });
 
         let inline_history_menu =

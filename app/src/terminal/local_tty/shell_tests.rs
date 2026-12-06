@@ -36,10 +36,7 @@ fn test_trim_wsl_err_from_output() {
 
 #[test]
 fn bash_spawn_command_pins_bash_variable_to_resolved_path() {
-    let args = arguments_for_session_spawning_command(
-        "/opt/homebrew/bin/bash",
-        ShellType::Bash,
-    );
+    let args = arguments_for_session_spawning_command("/opt/homebrew/bin/bash", ShellType::Bash);
     let command = args[1].to_string_lossy();
 
     // The assignment is single-quoted inside the rcfile, and the rcfile itself is
@@ -66,10 +63,8 @@ fn bash_variable_for_spawned_shell(shell_path: &Path) -> String {
 
     use command::blocking::Command;
 
-    let args = arguments_for_session_spawning_command(
-        &shell_path.to_string_lossy(),
-        ShellType::Bash,
-    );
+    let args =
+        arguments_for_session_spawning_command(&shell_path.to_string_lossy(), ShellType::Bash);
     let pty = nix::pty::openpty(None, None).unwrap();
     // SAFETY: `openpty` returns freshly opened descriptors that nothing else owns.
     let (mut master, slave) =
