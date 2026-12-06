@@ -24,7 +24,7 @@ use crate::code_review::comments::AttachedReviewCommentTarget;
 use crate::server::telemetry::CLIAgentType;
 use crate::ui_components::icons::Icon;
 use crate::workspaces::user_workspaces::UserWorkspaces;
-use warp_completer::parsers::simple::top_level_command;
+use warp_completer::parsers::simple::{all_parsed_commands, top_level_command};
 use warp_util::path::EscapeChar;
 
 /// UID for the Uber team.
@@ -327,11 +327,45 @@ impl CLIAgent {
         enum_iterator::all::<CLIAgent>()
             .filter(|agent| !matches!(agent, CLIAgent::Unknown))
             .find(|agent| {
-                resolved_first_word == agent.command_prefix()
-                    || (*agent == CLIAgent::Kiro && resolved_first_word == "kiro")
+                let matches_prefix = resolved_first_word == agent.command_prefix()
+                    || (*agent == CLIAgent::Kiro && resolved_first_word == "kiro");
+                (matches_prefix && !agent.is_non_session_command(&resolved_command, escape_char))
                     || (matches!(agent, CLIAgent::Claude)
                         && Self::is_aifx_agent_run_claude(&resolved_command, ctx))
             })
+    }
+
+    /// Subcommands that run a one-shot command (such as authentication) rather than an
+    /// interactive agent session.
+    fn non_session_subcommands(&self) -> &'static [&'static str] {
+        match self {
+            CLIAgent::Claude => &["auth"],
+            CLIAgent::Codex => &["login", "logout"],
+            _ => &[],
+        }
+    }
+
+    /// Returns whether `command` invokes one of this agent's non-session subcommands, e.g.
+    /// `codex login status` or `claude auth status`.
+    fn is_non_session_command(&self, command: &str, escape_char: Option<EscapeChar>) -> bool {
+        let non_session_subcommands = self.non_session_subcommands();
+        if non_session_subcommands.is_empty() {
+            return false;
+        }
+        match escape_char {
+            Some(esc) => all_parsed_commands(command, esc)
+                .next()
+                .is_some_and(|command| {
+                    command
+                        .parts
+                        .get(1)
+                        .is_some_and(|part| non_session_subcommands.contains(&part.item.as_str()))
+                }),
+            None => command
+                .split_whitespace()
+                .nth(1)
+                .is_some_and(|part| non_session_subcommands.contains(&part)),
+        }
     }
 
     /// Returns true if the resolved command is `aifx agent run claude` (Uber's
