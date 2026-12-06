@@ -1,6 +1,6 @@
 # Warp Lite upstream sync plan — 2026-12
 
-Status: **plan only**. Nothing has been cherry-picked, built or tested for this range yet.
+Status: **applied** on `warp-lite/sync-2026-12` (2026-12-06). See the "Applied" section below and the [sync report](WARP_LITE_SYNC_2026-12.md). The sections that follow it record the original plan unchanged.
 
 ## Scope and provenance
 
@@ -170,3 +170,30 @@ Full matrix from Wave 1, `~/.config/ai-workflow/bin/heavy cargo build --release 
 1. Toolchain: go to 1.94 first (green checkpoint), then 1.100.1 in a separate commit, including the `app/build.rs` `get_build_profile_name` fix.
 2. Optional CLI agents: take both Muse Code (`7c3148819`) and Antigravity (`f4868ff31`), together with the pre-range base `agy` detection `584b5e453`.
 3. Lightbox zoom (`087f4b4f5`): enabled by default in Lite.
+
+## Applied (2026-12-06)
+
+Branch `warp-lite/sync-2026-12`, created from `warp-lite/main` at `a33c6debb`. Nothing was pushed, tagged, released or merged.
+
+- **25 of 31 selected commits backported** (7 imported as-is, 18 adapted), plus the pre-range prerequisite `584b5e453`. Local commit mappings are in the [inventory](docs/upstream-sync/2026-12-06-commits.json) (`local_commits`).
+- **6 skipped:**
+  - `11a809346`: Lite is not on the vulnerable aws-smithy-json.
+  - `b65097e5d`: Lite's `menu.rs` diverges; compile-time only.
+  - `6aeacb6ad`: no `WarpTui` in Lite.
+  - `94abbc17b`: Lite's Codex plugin manager is a stub.
+  - `4b790f5fa`: no logger rotation in Lite.
+  - `d872f1050`: target tests absent in Lite.
+- User decisions applied:
+  - 1.94.0 checkpoint (`38e2af1e1`…`adca6fc7b`), then 1.100.1 in `0178fffde` with the `app/build.rs` profile fix. `rust-toolchain.toml` is `1.100.1`.
+  - Antigravity and Muse Code taken.
+  - Lightbox zoom enabled by default through the new `lightbox_zoom` default Cargo feature.
+- Differences from the plan:
+  - `56c715dcc` applied without the expected `input_test.rs` conflict.
+  - `311762068` needed no lock change.
+  - The `env-filter` feature from `46ce2b203` was not needed (Lite's app has no `tracing-subscriber`).
+  - `cargo audit` went from 62 to 29 vulnerabilities.
+- Every wave passed `cargo check -p warp --bin warp-oss` with default features and with `--features warp_platform`, and so did the final commit.
+- Two test-isolation commits were added:
+  - `33d9f13e4`: adapts one inline-history assertion to Lite's harness.
+  - `2f843b77f`: scopes a leaked `AgentView` flag in footer tests.
+- **Still open (final gate):** release build, packaging, signing, native macOS smoke test and the native checks listed in Waves 3–4, then the project's review gate.

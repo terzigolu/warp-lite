@@ -2,14 +2,16 @@
   "base": "a33c6debb0e9aed8a8abedfe4d325741050a62ec",
   "previous_upstream": "c157d411d988176506a4a7278890f626a22413dd",
   "upstream": "46ce2b203bfefa4fb11b05abffcca2dc1d22f07f",
-  "kind": "plan",
-  "note": "Planning inventory: nothing has been imported yet. Statuses planned_import/planned_adapt are proposals; local_commits will be filled during implementation.",
+  "kind": "implementation",
+  "note": "December 2026 implementation on warp-lite/sync-2026-12. Statuses: backported (imported or adapted; see reason), skipped_not_applicable, skipped_divergent. Exclusions are unchanged from the plan.",
   "prerequisites_before_range": [
     {
       "sha": "584b5e453b566ebe212b57c5632cf86d97109e5c",
       "subject": "Support for Google's new Antigravity CLI (agy) (#12380)",
       "reason": "Base Antigravity detection, absent in Lite; required before #16373 (f4868ff31) can be adapted.",
-      "local_commits": []
+      "local_commits": [
+        "b7c2a8d147594a049d18cedcf68397ed19f1f9ab"
+      ]
     }
   ],
   "commits": [
@@ -36,12 +38,15 @@
         "app/src/terminal/input.rs",
         "app/src/terminal/model/block.rs"
       ],
-      "status": "planned_adapt",
-      "reason": "Right prompt placement uses shell defaults: fish/PowerShell no inset, zsh/bash one cell. A trial apply showed a conflict in app/src/terminal/input_test.rs (also touches input.rs and model/block.rs); resolve by hand, do not stub core files.",
+      "status": "backported",
+      "reason": "Imported cleanly; the expected input_test.rs conflict did not occur.",
       "decision": "adapt",
       "wave": 3,
       "date": "2026-10-02",
-      "index": 2
+      "index": 2,
+      "local_commits": [
+        "04827bcbcd53c4045353e45c0c2a4491cb3d480c"
+      ]
     },
     {
       "sha": "b231216aae4a7442a3641f246651b37defd4516e",
@@ -50,12 +55,16 @@
         "app/src/terminal/input.rs",
         "app/src/terminal/input_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Fixes 'Circular view update' panic from re-entrant Up/Down in the inline history menu (issue #8917). Local terminal input.",
+      "status": "backported",
+      "reason": "Imported; Up-key regression test adapted to the Lite test harness in a follow-up commit.",
       "decision": "take",
       "wave": 2,
       "date": "2026-10-03",
-      "index": 3
+      "index": 3,
+      "local_commits": [
+        "b717071a5337311c631f9abe044160c1a9adb10b",
+        "33d9f13e468c16f2aac76463c0c5142e58a7d6ac"
+      ]
     },
     {
       "sha": "1645db65cce391d4c4992b50f2672db53b01d9e7",
@@ -66,12 +75,15 @@
         "crates/integration/src/test/native_shell_completions.rs",
         "crates/integration/tests/integration/shell_integration_tests.rs"
       ],
-      "status": "planned_adapt",
-      "reason": "zsh native completions always send a response when compinit is not initialized or completion errors, enabling filepath fallback (zsh_body.sh). Drop crates/integration test hunks (crate removed in Lite); cover with a bootstrap syntax check and manual zsh test.",
+      "status": "backported",
+      "reason": "Adapted: zsh_body.sh only; crates/integration regression test absent in Lite.",
       "decision": "adapt",
       "wave": 3,
       "date": "2026-10-02",
-      "index": 4
+      "index": 4,
+      "local_commits": [
+        "7b947bb64e726484b08d72c84ac2ab14444c3848"
+      ]
     },
     {
       "sha": "6398d1e96d56e6e81c561cc3ebfc612c783f7dae",
@@ -79,12 +91,15 @@
       "paths": [
         "app/src/notebooks/notebook_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Test-only: wait for notebook layout before command dispatch assertion (Windows flake).",
+      "status": "backported",
+      "reason": "Imported.",
       "decision": "take",
       "wave": 5,
       "date": "2026-10-03",
-      "index": 5
+      "index": 5,
+      "local_commits": [
+        "976317386f2f873e3e969e778bf40a98f0595124"
+      ]
     },
     {
       "sha": "b865631c9a0e46b548c7ec7dc32e228a148171d1",
@@ -142,12 +157,15 @@
         "app/src/workspace/view.rs",
         "app/src/workspace/view_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Partial revert of #16138. Lite imported #16138 as 95c107163, so v0.5.8/0.5.9-lite carry the Rename tab / Rename pane focus regression (unconditional focus_active_tab in the tab context menu Close handler, app/src/workspace/view.rs). Keeps the stale-tab-index guard.",
+      "status": "backported",
+      "reason": "Imported.",
       "decision": "take",
       "wave": 2,
       "date": "2026-10-05",
-      "index": 9
+      "index": 9,
+      "local_commits": [
+        "6d7d7cf5b172a3435caabe45d4136ebc74f6820b"
+      ]
     },
     {
       "sha": "0e3101e1e6dfca292de9356e7b904beb7a2258c0",
@@ -169,15 +187,18 @@
         "app/src/workspace/view.rs",
         "app/src/workspace/view_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Re-lands context-menu focus restore except while a tab, pane or tab group rename is active; with regression tests. Must follow the revert.",
+      "status": "backported",
+      "reason": "Imported.",
       "decision": "take",
       "wave": 2,
       "depends_on": [
         "dc4442af2aefe2104c2f9ec4f39caee07b5fb363"
       ],
       "date": "2026-10-05",
-      "index": 11
+      "index": 11,
+      "local_commits": [
+        "b9e34b2cc5d2dcdbc7259d350e459724c6bf574f"
+      ]
     },
     {
       "sha": "88afc88fe2251e77c66a80e80518affeafcbf7e8",
@@ -1041,12 +1062,15 @@
         "specs/GH15768/TECH.md",
         "specs/GH15768/warp-hooks-sample.md"
       ],
-      "status": "planned_adapt",
-      "reason": "Muse Code (`muse`) local CLI agent: detection, icon, rich input, OSC 777 listener. Consistent with October follow-up Grok/Kiro adaptations. Drop specs; no authentication or plugin auto-install. Optional, user scope call.",
+      "status": "backported",
+      "reason": "Adapted by hand to Lite CLI agent code; view_tests.rs hunk dropped.",
       "decision": "adapt",
       "wave": 3,
       "date": "2026-10-11",
-      "index": 47
+      "index": 47,
+      "local_commits": [
+        "4dba5d2f3862a7ce109eeae86da7f21d11b0a065"
+      ]
     },
     {
       "sha": "25e82210a59c8e535a14c3e22c39ec1d3361a7f7",
@@ -1079,12 +1103,15 @@
         "app/src/util/bindings_tests.rs",
         "app/src/workspace/view_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Rebindable Cmd+E / Ctrl+E toggles Markdown rendered/raw view in file notebook and code views (issue #11786), gated by keymap context. Check for Cmd+E conflicts with Lite keymaps.",
+      "status": "backported",
+      "reason": "Adapted: Markdown-only keymap context (no Jupyter rendering in Lite); workspace test uses the presenter responder chain.",
       "decision": "take",
       "wave": 4,
       "date": "2026-10-12",
-      "index": 49
+      "index": 49,
+      "local_commits": [
+        "70a11151728c70e340eb4bf2e273c1179a2c6156"
+      ]
     },
     {
       "sha": "b0a86afa7d407d391015cf61caa93f0b231b0094",
@@ -1259,12 +1286,15 @@
       "paths": [
         "Cargo.lock"
       ],
-      "status": "planned_adapt",
-      "reason": "rustls 0.23.39 -> 0.23.45 security bump. Lockfile-only; regenerate with cargo update -p rustls --precise instead of cherry-picking upstream Cargo.lock (Lite lock diverges).",
+      "status": "backported",
+      "reason": "Adapted via cargo update --precise to upstream versions.",
       "decision": "adapt",
       "wave": 1,
       "date": "2026-10-13",
-      "index": 57
+      "index": 57,
+      "local_commits": [
+        "11c2fe0bc2e7cd227fc8b24f94241bb105e10d20"
+      ]
     },
     {
       "sha": "d23c22a4c764918117ee5c91e74887445ea11926",
@@ -1579,12 +1609,13 @@
         "app/src/terminal/cli_agent_sessions/plugin_manager/codex.rs",
         "app/src/terminal/cli_agent_sessions/plugin_manager/codex_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Raise Codex notification plugin minimum to 0.4.3 (fixes missing session IDs/completion signals from detached Windows hooks). Lite keeps explicit, user-triggered install only.",
+      "status": "skipped_not_applicable",
+      "reason": "Lite CodexPluginManager is a stub (minimum version 0.0.0, no auto-install or update).",
       "decision": "take",
       "wave": 3,
       "date": "2026-10-15",
-      "index": 71
+      "index": 71,
+      "local_commits": []
     },
     {
       "sha": "53f8a71efb46ea02958802c5a25a9b5b57cfdda3",
@@ -1705,12 +1736,15 @@
         "specs/GH13147/product.md",
         "specs/GH13147/tech.md"
       ],
-      "status": "planned_adapt",
-      "reason": "Antigravity (`agy`) OSC 777 session listener and rich input. Lite lacks the base Antigravity detection from pre-range 584b5e453 (#12380), which must be adapted first. Optional, user scope call.",
+      "status": "backported",
+      "reason": "Adapted to Lite CLI agent code; prompt_required alias not applied (no NeedsInput event in Lite).",
       "decision": "adapt",
       "wave": 3,
       "date": "2026-10-15",
-      "index": 77
+      "index": 77,
+      "local_commits": [
+        "c68fcdb3a9bf3cd0a3d9fda469e0f044f41b5aad"
+      ]
     },
     {
       "sha": "034ce7891c4a4e0f0d99aa6b6f9635a9c87b7f71",
@@ -1915,12 +1949,15 @@
         "crates/warp_terminal/src/local_tty/shell.rs",
         "crates/warp_terminal/src/local_tty/shell_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Pin $BASH to the executed bash binary when bootstrapping (Dock/Finder launch resolved /bin/bash instead of Homebrew bash). crates/warp_terminal local_tty/shell.rs with tests.",
+      "status": "backported",
+      "reason": "Adapted to Lite shell_escape_single_quotes; tests ported to shell_tests.rs.",
       "decision": "take",
       "wave": 3,
       "date": "2026-10-18",
-      "index": 88
+      "index": 88,
+      "local_commits": [
+        "08e40a8eb64c8f5e02dc3890d9358a70764640a8"
+      ]
     },
     {
       "sha": "3f02b7028a049c584cc7119857a25ed70326b567",
@@ -2406,15 +2443,18 @@
       "paths": [
         "Cargo.lock"
       ],
-      "status": "planned_adapt",
-      "reason": "CVE-2026-111943: rustls-webpki 0.103.16 and webpki-roots 1.0.10. Lockfile-only; regenerate with cargo update (Lite locks rustls-webpki 0.103.13).",
+      "status": "backported",
+      "reason": "Adapted via cargo update --precise to upstream versions.",
       "decision": "adapt",
       "wave": 1,
       "depends_on": [
         "c79019b55ab8273b2c845093ab11dd9007a9f066"
       ],
       "date": "2026-10-22",
-      "index": 115
+      "index": 115,
+      "local_commits": [
+        "25076cc86e8c9749216c15bdaa791b588e46be8f"
+      ]
     },
     {
       "sha": "692f75fd9a7bc579df2be74ba3a9547101097d44",
@@ -2560,12 +2600,13 @@
         "app/src/terminal/cli_agent.rs",
         "app/src/terminal/cli_agent_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Shell-aware subcommand exclusion in CLI-agent detection (excludes `warp acp-bridge`). Harmless in Lite and the matching mechanism is the prerequisite for #16723.",
+      "status": "skipped_not_applicable",
+      "reason": "Lite has no CLIAgent::WarpTui or matches_command.",
       "decision": "take",
       "wave": 3,
       "date": "2026-10-28",
-      "index": 124
+      "index": 124,
+      "local_commits": []
     },
     {
       "sha": "513a94bc0d7a5850b11c05615fd5950fda359928",
@@ -2597,12 +2638,15 @@
       "paths": [
         "app/src/settings_view/features_page.rs"
       ],
-      "status": "planned_import",
-      "reason": "Settings > Features Tab key behavior always showed 'User defined' because of to_uppercase() comparison (issue #16526). Two-line fix; Lite has the same bug at features_page.rs:3463.",
+      "status": "backported",
+      "reason": "Imported.",
       "decision": "take",
       "wave": 4,
       "date": "2026-10-28",
-      "index": 127
+      "index": 127,
+      "local_commits": [
+        "44660af6ca93429892105d97f01c124243b1ba29"
+      ]
     },
     {
       "sha": "5d26d9bb6ecbe509b4b976e0ffdebeb78385c803",
@@ -2954,15 +2998,18 @@
         "app/src/terminal/cli_agent.rs",
         "app/src/terminal/cli_agent_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "`codex login status` / `claude auth status` no longer mis-detected as live CLI agent sessions (footer/rich input). Local cli_agent.rs detection fix with tests.",
+      "status": "backported",
+      "reason": "Adapted to Lite CLIAgent::detect().",
       "decision": "take",
       "wave": 3,
       "depends_on": [
         "6aeacb6ad746011d1939cb6215728e40230078e0"
       ],
       "date": "2026-11-04",
-      "index": 148
+      "index": 148,
+      "local_commits": [
+        "835b7d29ac310cd0ba6b0b97a9d270764566d637"
+      ]
     },
     {
       "sha": "765ebc8a9a9ca15205d5688e236f68ddf2068bb1",
@@ -3163,12 +3210,13 @@
       "paths": [
         "crates/simple_logger/src/manager_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Test-only: drain simple_logger writer before inspecting rotated logs.",
+      "status": "skipped_not_applicable",
+      "reason": "Lite simple_logger has no rotation support or rotation tests.",
       "decision": "take",
       "wave": 5,
       "date": "2026-11-10",
-      "index": 159
+      "index": 159,
+      "local_commits": []
     },
     {
       "sha": "cb91603d252f0443c2018892aae930efd5a6b510",
@@ -3596,12 +3644,15 @@
         "crates/warpui_core/src/core/spawn.rs",
         "crates/warpui_core/src/core/view/context.rs"
       ],
-      "status": "planned_import",
-      "reason": "warpui_core spawn path compiled once (-4.7% generated code in warp crate). Compile-time only; the byte-identical warpui_core boundary was dropped in the October follow-up.",
+      "status": "backported",
+      "reason": "Adapted to Lite warpui_core (log::error!, as_any_mut, Lite imports).",
       "decision": "take",
       "wave": 2,
       "date": "2026-11-12",
-      "index": 181
+      "index": 181,
+      "local_commits": [
+        "f7366cc1ab106d35e75a8f33562c35d3aded3912"
+      ]
     },
     {
       "sha": "8f4865adce4aae4d1eea299eb30518ad7b6935c6",
@@ -4095,12 +4146,13 @@
         "app/src/notebooks/context_menu.rs",
         "app/src/notebooks/file/mod_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Menu<A> becomes thin wrappers over non-generic AnyMenu (-3.1% generated code). Touches app/src/menu.rs and notebooks context menu; behavior intended unchanged.",
+      "status": "skipped_divergent",
+      "reason": "Compile-time only. Lite menu.rs diverges from upstream pre-image (2024-edition imports, cloud-mode dropdown, auth secret deletion); pick produced 17 conflicts. No behavior change.",
       "decision": "take",
       "wave": 2,
       "date": "2026-11-16",
-      "index": 201
+      "index": 201,
+      "local_commits": []
     },
     {
       "sha": "4be2b18b152d550bb05c9638f71608c0777acf03",
@@ -4792,12 +4844,13 @@
       "paths": [
         "Cargo.lock"
       ],
-      "status": "planned_adapt",
-      "reason": "aws-smithy-json CVE-2026-18140. Lite locks 0.61.9, not upstream's 0.62.5; first confirm with cargo audit whether Lite's version is affected and which crate pulls it; bump only the reachable chain. No claim of remediation without audit evidence.",
+      "status": "skipped_not_applicable",
+      "reason": "Lite locks aws-smithy-json 0.61.9, not the vulnerable 0.62.5; cargo audit reports no aws-smithy advisory for Lite.",
       "decision": "adapt",
       "wave": 1,
       "date": "2026-11-18",
-      "index": 231
+      "index": 231,
+      "local_commits": []
     },
     {
       "sha": "d89fbe47cc37425e5480bd6dc9ecbdcbe8a81dd8",
@@ -4841,12 +4894,15 @@
       "paths": [
         "crates/warpui/src/windowing/winit/windows/clipboard_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "Test-only: run Windows clipboard scenarios in one sequential test (crates/warpui).",
+      "status": "backported",
+      "reason": "Imported; type-checked for x86_64-pc-windows-msvc, not executed.",
       "decision": "take",
       "wave": 5,
       "date": "2026-11-18",
-      "index": 233
+      "index": 233,
+      "local_commits": [
+        "c0767d4c872ef334149c5f8f3def10dd776b60c0"
+      ]
     },
     {
       "sha": "076d2fa27cbb8956fc769cdf7296b2ad85770e3d",
@@ -5219,12 +5275,15 @@
         "crates/warp_logging/Cargo.toml",
         "crates/warp_logging/src/native_tests.rs"
       ],
-      "status": "planned_adapt",
-      "reason": "zip 2.1 -> 9 in node_runtime and warp_logging (GHSA-m665-v7pm-7grj critical, GHSA-q7v9-x93c-xqv3, GHSA-8hxf-qr8p-62x4). Both crates exist in Lite. Drop crates/mcp and agent_sdk mcp_startup_tests hunks.",
+      "status": "backported",
+      "reason": "Adapted: zip 9 in node_runtime and warp_logging with Result handling for name(); lock pinned to upstream zip/zstd/zeroize versions. MCP, agent_sdk and native_tests hunks not applied.",
       "decision": "adapt",
       "wave": 1,
       "date": "2026-11-20",
-      "index": 254
+      "index": 254,
+      "local_commits": [
+        "a0c61ca8fdd89fc52e96bb1deedc25e7e1c2eea4"
+      ]
     },
     {
       "sha": "7737527502a707c878763325989682c766b03518",
@@ -5256,12 +5315,15 @@
         "crates/warpui_core/src/elements/gui/hoverable.rs",
         "rust-toolchain.toml"
       ],
-      "status": "planned_adapt",
-      "reason": "Rust 1.92 -> 1.94 and Candle 0.9.2 -> 0.11.1 so input_classifier no longer pulls zip 7.2.0 (Lite Cargo.lock still has zip 7.2.0). Take rust-toolchain, candle pins and compiler fixes in terminal/block_list_element.rs, warp_terminal model/selection.rs, warpui_core hoverable.rs and warp_server_client base_client.rs as minimal edits (no stubbing). AI/session-sharing hunks (conversation_usage_view, next_command_model, presence_manager) only if needed to compile Lite's dormant copies.",
+      "status": "backported",
+      "reason": "Adapted: Rust 1.94.0, Candle 0.11.1 and a locally regenerated lock (zip 7.2.0 removed). Edition-2021 let-chain hunks and warp_server_client changes not applied.",
       "decision": "adapt",
       "wave": 1,
       "date": "2026-11-20",
-      "index": 256
+      "index": 256,
+      "local_commits": [
+        "38e2af1e120e62604fc856899fb6c62407b1d38f"
+      ]
     },
     {
       "sha": "75f8808a1c94ee54840f517cfff54595589c32a5",
@@ -5756,8 +5818,8 @@
       "paths": [
         "Cargo.lock"
       ],
-      "status": "planned_adapt",
-      "reason": "rustls 0.23.46 and companion advisories (RUSTSEC-2026-0346 etc). Lockfile-only; regenerate with cargo update and verify with cargo audit/deny.",
+      "status": "backported",
+      "reason": "Adapted via cargo update --precise for crates present in Lite; rmcp, lru and ctutils not taken.",
       "decision": "adapt",
       "wave": 1,
       "depends_on": [
@@ -5765,7 +5827,10 @@
         "edf27fd58c0ae4051506bcbb5938ecea07638e04"
       ],
       "date": "2026-11-30",
-      "index": 283
+      "index": 283,
+      "local_commits": [
+        "0f38dfa8f43431a950c71bb5ab5fc43b773927af"
+      ]
     },
     {
       "sha": "c485d262974a2541fc246d5c9bb6fedf33263f9f",
@@ -5855,12 +5920,15 @@
         "crates/ui_components/src/lightbox/viewport_tests.rs",
         "crates/warp_features/src/lib.rs"
       ],
-      "status": "planned_adapt",
-      "reason": "Lightbox zoom/scroll for opened images and Mermaid diagrams (crates/ui_components lightbox exists in Lite). Upstream gates it behind dogfood FeatureFlag::LightboxZoom; Lite must decide whether to enable it by default.",
+      "status": "backported",
+      "reason": "Adapted; enabled by default in Lite via the lightbox_zoom Cargo feature; keyed on current_image_native_size.",
       "decision": "adapt",
       "wave": 4,
       "date": "2026-12-02",
-      "index": 287
+      "index": 287,
+      "local_commits": [
+        "239ad189be567f81f1d5d190c3d81b66c3b83b27"
+      ]
     },
     {
       "sha": "2bcb32fe5541cb11f48e536f0e39e3136244f74b",
@@ -5911,12 +5979,15 @@
         "crates/command/src/windows.rs",
         "crates/command/src/windows_tests.rs"
       ],
-      "status": "planned_import",
-      "reason": "crates/command (present in Lite): only request Windows job breakaway when the job permits it; fixes 'Access is denied (os error 5)' for spawned processes inside restricted Windows jobs. Generic local process-spawn fix.",
+      "status": "backported",
+      "reason": "Adapted: Windows job breakaway logic in crates/command only; ProcessJob test dropped.",
       "decision": "take",
       "wave": 2,
       "date": "2026-12-02",
-      "index": 289
+      "index": 289,
+      "local_commits": [
+        "2c2c36cea0cb42507b22958b12c536321b1f497c"
+      ]
     },
     {
       "sha": "5bb7254c83bd6029f234d3e6f10d02a7135cf55d",
@@ -5964,12 +6035,13 @@
         "app/src/terminal/view_tests.rs",
         "crates/warp_search_core/src/searcher_tests.rs"
       ],
-      "status": "planned_adapt",
-      "reason": "Test-only: take app/src/terminal/view_tests.rs confirmation-keypress stabilization; drop warp_search_core (absent) and session-sharing test hunks.",
+      "status": "skipped_not_applicable",
+      "reason": "Neither target test exists in Lite view_test.rs; shared_session and warp_search_core files are absent.",
       "decision": "adapt",
       "wave": 5,
       "date": "2026-12-02",
-      "index": 292
+      "index": 292,
+      "local_commits": []
     },
     {
       "sha": "736e6457b32dde65318cae77750d6ce418098794",
@@ -5995,12 +6067,15 @@
         "crates/secret_redaction/src/lib.rs",
         "crates/secret_redaction/src/lib_tests.rs"
       ],
-      "status": "planned_adapt",
-      "reason": "Newer OpenAI (sk-proj/svcacct/admin) and Anthropic key formats in default secret-redaction regexes. Lite has no crates/secret_redaction; port the three regex constants and tests to app/src/terminal/model/secrets.rs.",
+      "status": "backported",
+      "reason": "Adapted into app/src/terminal/model/secrets.rs.",
       "decision": "adapt",
       "wave": 3,
       "date": "2026-12-02",
-      "index": 294
+      "index": 294,
+      "local_commits": [
+        "a86201713106628b2284a4389022c38d8bf4e1f7"
+      ]
     },
     {
       "sha": "d91648f4bc68152a7ef2d05f798570dce0a0ba26",
@@ -6025,15 +6100,18 @@
         "Cargo.toml",
         "crates/websocket/Cargo.toml"
       ],
-      "status": "planned_adapt",
-      "reason": "Pin rustls to aws-lc-rs with prefer-post-quantum explicitly (Cargo.toml features, websocket crate). Low value because Lite has no idle outbound network; take only if it adds no new dependency and cargo tree stays equivalent.",
+      "status": "backported",
+      "reason": "Adapted: workspace rustls features only; no lock change. Websocket hunk not applied.",
       "decision": "adapt",
       "wave": 1,
       "depends_on": [
         "686a64a2663d9d9b19414cb287b03f0f15cbdffd"
       ],
       "date": "2026-12-03",
-      "index": 296
+      "index": 296,
+      "local_commits": [
+        "adca6fc7b9a0233759d7a2f82a7f19d65525bcaa"
+      ]
     },
     {
       "sha": "1a2eae0962e5a7e924b73826bd5878dba9afff66",
@@ -7984,12 +8062,15 @@
         "crates/settings/src/persistence.rs",
         "crates/settings/src/registration.rs"
       ],
-      "status": "planned_import",
-      "reason": "Settings storage default methods compiled per value type instead of per setting (crates/settings only). Compile-time only.",
+      "status": "backported",
+      "reason": "Adapted to Lite settings crate (is_settings_file_enabled, log::error!, warpui imports).",
       "decision": "take",
       "wave": 2,
       "date": "2026-12-05",
-      "index": 303
+      "index": 303,
+      "local_commits": [
+        "ad1a4d960886ae192a543f175367d116c27ab322"
+      ]
     },
     {
       "sha": "46ce2b203bfefa4fb11b05abffcca2dc1d22f07f",
@@ -8174,15 +8255,18 @@
         "crates/websocket/Cargo.toml",
         "rust-toolchain.toml"
       ],
-      "status": "planned_adapt",
-      "reason": "Toolchain 1.94 -> 1.100.1. Re-create as a Lite-local commit instead of cherry-picking 178 files: rust-toolchain.toml, cfg_aliases 0.2.2, the app/build.rs get_build_profile_name fix (mandatory: Cargo 1.100 build-dir layout breaks Lite's current ancestors().nth(3)), env-filter feature on tracing-subscriber, then cargo clippy --fix over Lite's own tree. Hunks for crates deleted in Lite (prevent_sleep, serve-wasm, integration, computer_use internals, warp_tui) are dropped.",
+      "status": "backported",
+      "reason": "Lite-local recreation: rust-toolchain.toml 1.100.1, cfg_aliases 0.2.2, edition-2021 get_build_profile_name() fix in app/build.rs, unused app build-dependencies removed. Upstream 178-file lint diff, env-filter and ipc move not applied.",
       "decision": "adapt",
       "wave": 1,
       "depends_on": [
         "f8223cef2d167a5858bf233df8a1fb6f74537fa5"
       ],
       "date": "2026-12-06",
-      "index": 304
+      "index": 304,
+      "local_commits": [
+        "0178fffded09064f92a8024b57af091073e1118c"
+      ]
     }
   ]
 }
