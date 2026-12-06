@@ -175,3 +175,15 @@ Wave 5 — test stabilizers:
 | [51031f387](https://github.com/warpdotdev/warp/commit/51031f387aaf28ddb612fa3d1c4290d99acaf6ef) | Windows clipboard scenarios in one sequential test (#16906) | `c0767d4c8` |
 
 Lite-only commits: `756ae4d90` (plan and inventory), `33d9f13e4` (inline history test adaptation), `91414885a` (rustfmt of touched lines), `2f843b77f` (footer test flag isolation), plus this report commit.
+
+## Release gate (v0.5.10-lite)
+
+- An independent Codex review of `a33c6debb..b1706970f` found one issue: CLI agents launched by full path were not detected. It is fixed in `5e627bc65` with regression tests. A delta review of both fixes found no further issues.
+- The final-gate test run found a flaky `$BASH` spawn test. The root cause was a real race: macOS `/bin/bash` 3.2 sizes an rcfile by `fstat`, so a process-substitution rcfile could be read empty or truncated under load. `12f22ef55` passes the rcfile as a here-string on fd 3 instead. Verification: 0 failures across 36 + 30 parallel stress runs and 45 solo runs, and a manual `/bin/bash` 3.2 check showed that the rcfile is read and fd 3 is closed.
+- **Known gap:** the subshell and SSH bootstrap scripts (`bash_body.sh`, `zsh_body.sh`, `fish.sh`) still use `--rcfile <(echo ...)`. They are tracked separately.
+- The final gate re-ran the test matrix with unchanged results and compared it against the `a33c6debb` baseline:
+  - There are no new failures.
+  - `test_terminal_model_isnt_leaked` now passes.
+  - The optimized release build passed.
+  - A native macOS smoke test passed.
+  - At idle there were no outbound connections; the app only listens on 127.0.0.1:9277.

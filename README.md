@@ -81,6 +81,10 @@ The current build is `v0.5.8-lite`.
 
 ## What Changed Recently
 
+### v0.5.10-lite — December upstream sync (2026-12)
+
+Reviewed 304 upstream commits and backported 25 (7 as-is, 18 adapted). Highlights: Rust 1.100.1, dependency security updates (`cargo audit` 62 → 29), tab rename focus and inline-history crash fixes, reliable bash startup on macOS bash 3.2, Antigravity/Muse CLI detection, new secret-redaction formats, and Markdown Cmd+E toggle. See the [sync report](WARP_LITE_SYNC_2026-12.md) and [release notes](docs/releases/v0.5.10-lite.md). Embedded Warp AI/cloud and telemetry remain disabled.
+
 ### v0.5.9-lite — additional October local-terminal improvements
 
 Right-click paste with Shift-menu override, macOS TIFF clipboard support, uncached editor text layout, RTL/font crash guards, smaller UI-core update/spawn code, local Grok/Kiro CLI integration, Windows backdrop/GPU recovery, and font-fallback fixes. See the [follow-up source and validation report](WARP_LITE_SYNC_FOLLOWUP_2026-10.md). This extends the former protected UI/core boundary. Includes 14 additional upstream source adaptations; embedded Warp AI/cloud and telemetry remain disabled.
@@ -270,6 +274,7 @@ Historical phase branches and tags may still exist, but the public state should 
 
 | Tag | Summary |
 |---|---|
+| `v0.5.10-lite` | December sync: Rust 1.100.1, dependency security, tab rename/history crash fixes, bash 3.2 startup, Antigravity/Muse CLI support, secret redaction. |
 | `v0.5.9-lite` | Right-click paste, TIFF clipboard, editor/UI-core and RTL/font fixes, Grok/Kiro CLI support, and Windows renderer/backdrop adaptations. |
 | `v0.5.8-lite` | October sync: native completions, shell widget handoff, history ranking, tab groups, editor/Vim, settings, and bounded caches. |
 | `v0.5.7-lite` | Privacy-vetted August upstream sync: 193 integration commits for security, terminal/shell reliability, editor/Vim, grouped/pinned tabs, performance, and platform compatibility. |
