@@ -47,6 +47,13 @@ fn bash_spawn_command_pins_bash_variable_to_resolved_path() {
     );
     // `$0` stays `bash` so we don't change what users see in `$0`.
     assert!(command.starts_with("exec -a bash '/opt/homebrew/bin/bash' "));
+    // The rcfile must not come from process substitution: bash 3.2 reads only the
+    // bytes already in the pipe, so a slow writer leaves it with an empty rcfile.
+    assert!(
+        command.contains(" --rcfile /dev/fd/3 3<<<'exec 3<&-;"),
+        "{command}"
+    );
+    assert!(!command.contains("<("), "{command}");
 }
 
 /// Runs the bash spawn command on a PTY (so the shell is interactive and reads the

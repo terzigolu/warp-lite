@@ -590,8 +590,13 @@ fn arguments_for_session_spawning_command(
              * specified program. If exec is omitted, the shell process remains
              * in memory while the program is executing, and needlessly consumes system resources."
              * 3. The rcfile option reads the startup script from a file
-             * 4. Process substitution i.e. <() send the output of a process via
-             * /dev/fd/<n> (or temp files if this is unavailable) to another process
+             * 4. The startup script is handed over as a here-string on fd 3 and read
+             * via /dev/fd/3, and the script closes fd 3 first thing. We don't use
+             * process substitution (`<(echo ...)`): bash 3.2 (macOS's /bin/bash) sizes
+             * the rcfile read from fstat, which for a pipe is only the bytes written
+             * so far, so a slow `echo` left it with an empty or truncated rcfile. A
+             * here-string is written in full before the exec (bash 3.2 backs it with
+             * a temp file; newer versions read pipes to EOF).
              * 5. Send an InitShell message to Warp through escape sequences.
              * The warp_send_message function is inlined here.
              * 6. We disable PS2 and the line editor to work around a gnarly bug involving
@@ -618,7 +623,7 @@ fn arguments_for_session_spawning_command(
                 // Keep this command up-to-date with the one in the bootstrap script
                 // Notice the first level of escaping is the double-brackets in the macro string {{}}
                 format!(
-                    r#"exec -a bash '{}' --rcfile <(echo '{};{}')"#,
+                    r#"exec -a bash '{}' --rcfile /dev/fd/3 3<<<'exec 3<&-;{};{}'"#,
                     escaped_shell_path,
                     set_bash_var,
                     init_shell_script_for_shell(ShellType::Bash, &crate::ASSETS)
