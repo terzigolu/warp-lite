@@ -294,6 +294,18 @@ fn test_detect_with_arguments() {
                 Some(CLIAgent::Muse),
             );
             assert_eq!(CLIAgent::detect("npx muse", None, None, ctx), None);
+            assert_eq!(
+                CLIAgent::detect("/opt/homebrew/bin/muse", None, None, ctx),
+                Some(CLIAgent::Muse),
+            );
+            assert_eq!(
+                CLIAgent::detect("/opt/agy/bin/agy --resume", None, None, ctx),
+                Some(CLIAgent::Antigravity),
+            );
+            assert_eq!(
+                CLIAgent::detect(r"C:\Tools\codex", None, None, ctx),
+                Some(CLIAgent::Codex),
+            );
         });
     });
 }

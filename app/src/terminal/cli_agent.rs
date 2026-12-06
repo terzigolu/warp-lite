@@ -355,6 +355,12 @@ impl CLIAgent {
             .unwrap_or(Cow::Borrowed(trimmed));
 
         let resolved_first_word = Self::extract_first_command(&resolved_command, escape_char)?;
+        // Match on the executable's basename so `/opt/homebrew/bin/muse` or an alias that
+        // points at a full path is detected the same as `muse`.
+        let resolved_first_word = resolved_first_word
+            .rsplit(['/', '\\'])
+            .next()
+            .unwrap_or(resolved_first_word.as_str());
 
         // Check if resolved command matches any known CLI agent.
         // Also matches `aifx agent run claude` as Claude for Uber employees.
